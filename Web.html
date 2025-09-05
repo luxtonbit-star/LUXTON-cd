@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXTON PASSWORD CHECKER</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <style>
+    /* Live animated gradient wallpaper */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #ff6ec7, #7873f5, #4adede, #ffdd59);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      font-family: sans-serif;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center text-white p-4">
+
+  <!-- Main Card -->
+  <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-lg p-8 w-full max-w-lg text-center">
+
+    <!-- Title -->
+    <h1 class="text-3xl font-bold mb-8">🔐 LUXTON PASSWORD CHECKER</h1>
+
+    <!-- Password Checker -->
+    <div class="mb-8">
+      <!-- Input Box -->
+      <input 
+        type="password" 
+        id="password" 
+        placeholder="Enter your password"
+        class="w-full p-3 rounded-lg text-black text-base border border-gray-300 focus:ring-2 focus:ring-indigo-400 mb-4" 
+      />
+
+      <!-- Controls -->
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center">
+          <input type="checkbox" id="togglePassword" class="mr-2"> 
+          <label for="togglePassword" class="text-sm">Show Password</label>
+        </div>
+        <button onclick="copyPassword()" 
+          class="px-3 py-1 bg-yellow-400 text-black rounded-lg hover:bg-yellow-500 transition text-sm">
+          Copy Password
+        </button>
+      </div>
+
+      <!-- Strength Check -->
+      <button 
+        onclick="checkPassword()"
+        class="px-5 py-2 bg-indigo-500 rounded-lg hover:bg-indigo-600 transition text-white font-semibold">
+        Check Strength
+      </button>
+      <p id="result" class="mt-4 text-lg font-semibold"></p>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Show/Hide Password
+    document.getElementById("togglePassword").addEventListener("change", function () {
+      const pwd = document.getElementById("password");
+      pwd.type = this.checked ? "text" : "password";
+    });
+
+    // Copy Password
+    function copyPassword() {
+      const pwd = document.getElementById("password").value;
+      if (pwd) {
+        navigator.clipboard.writeText(pwd).then(() => {
+          alert("Password copied ✅");
+        });
+      } else {
+        alert("Please enter a password first ⚠️");
+      }
+    }
+
+    // Password Strength Checker
+    function checkPassword() {
+      const password = document.getElementById("password").value;
+      const result = document.getElementById("result");
+      let strength = "Weak";
+      let crackTime = "a few seconds";
+
+      if (password.length > 12 && /[A-Z]/.test(password) && /\d/.test(password) && /[^A-Za-z0-9]/.test(password)) {
+        strength = "Very Strong";
+        crackTime = "centuries";
+      } else if (password.length >= 8) {
+        strength = "Strong";
+        crackTime = "years";
+      } else if (password.length >= 5) {
+        strength = "Medium";
+        crackTime = "minutes to hours";
+      }
+
+      result.innerHTML = `Strength: <span class="text-yellow-300">${strength}</span><br>Estimated crack time: <span class="text-green-300">${crackTime}</span>`;
+    }
+  </script>
+
+</body>
+</html>
